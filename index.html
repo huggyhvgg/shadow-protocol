@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#090f18">
+<title>SHADOW PROTOCOL — Prototype 0.1</title>
+<link rel="manifest" href="manifest.json">
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#080d14;color:#eaf2ff;font-family:Arial,sans-serif;touch-action:none}
+#game{position:fixed;inset:0}canvas{display:block}
+#hud{position:fixed;inset:0;pointer-events:none}
+#top{position:absolute;top:env(safe-area-inset-top,12px);left:14px;right:14px;display:flex;justify-content:space-between;align-items:flex-start}
+.panel{background:rgba(5,12,22,.76);border:1px solid rgba(151,190,224,.22);border-radius:12px;padding:10px 12px;backdrop-filter:blur(8px);box-shadow:0 8px 24px #0005}
+.brand{font-size:12px;letter-spacing:2px;color:#8fb7d8}.mission{font-size:13px;font-weight:bold;margin-top:5px}
+#objective{position:absolute;top:84px;left:14px;max-width:230px;font-size:12px;line-height:1.45}
+#status{position:absolute;right:14px;top:84px;font-size:11px;color:#9bc5e6;text-align:right}
+#hint{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);font-size:12px;text-align:center;color:#fff;background:#07111dcc;border:1px solid #6fa6c855;border-radius:10px;padding:9px 13px;opacity:0;transition:opacity .2s}
+#controls{position:absolute;inset:0}
+#stick{position:absolute;left:24px;bottom:28px;width:116px;height:116px;border-radius:50%;background:#a9d8ff18;border:1px solid #a9d8ff55;pointer-events:auto}
+#nub{position:absolute;width:48px;height:48px;border-radius:50%;left:33px;top:33px;background:#a9d8ff66;border:1px solid #cceaffaa}
+#look{position:absolute;right:0;bottom:0;width:56%;height:58%;pointer-events:auto}
+#action{position:absolute;right:24px;bottom:34px;width:76px;height:76px;border-radius:50%;border:1px solid #a9d8ff88;background:#10283dcc;color:white;font-size:11px;font-weight:bold;pointer-events:auto}
+#footer{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);font-size:10px;color:#a6b8c8;white-space:nowrap}
+#start{position:fixed;inset:0;background:linear-gradient(140deg,#07101c,#142b40);display:flex;align-items:center;justify-content:center;padding:24px;z-index:5}
+#start .card{max-width:420px;width:100%;padding:26px;border:1px solid #6b9dc555;border-radius:20px;background:#07111ddd;box-shadow:0 20px 70px #0009}
+h1{font-size:26px;letter-spacing:3px;margin:0 0 8px}#start p{color:#b6c8d8;font-size:14px;line-height:1.6}
+button.primary{border:0;border-radius:12px;background:#8fc8ed;color:#07111c;font-weight:bold;padding:14px 20px;font-size:15px;width:100%;margin-top:12px}
+.small{font-size:11px!important;color:#8298aa!important}
+@media(min-width:800px){#stick{width:130px;height:130px}#nub{left:40px;top:40px}#look{width:48%}}
+</style>
+</head>
+<body>
+<div id="game"></div>
+<div id="hud">
+ <div id="top">
+  <div class="panel"><div class="brand">SHADOW PROTOCOL</div><div class="mission">MISSION 01 · THE GRAND HOTEL</div></div>
+  <div class="panel" id="clock">00:00</div>
+ </div>
+ <div id="objective" class="panel">OBJECTIVE<br>Find the encrypted data drive.</div>
+ <div id="status">STEALTH: ACTIVE<br>INTEL: NOT FOUND</div>
+ <div id="hint">Move close to the data drive and tap INTERACT</div>
+ <div id="controls">
+  <div id="stick"><div id="nub"></div></div>
+  <div id="look"></div>
+  <button id="action">INTERACT</button>
+ </div>
+ <div id="footer">LEFT: MOVE · RIGHT: LOOK · INTERACT: COLLECT INTEL</div>
+</div>
+<div id="start">
+ <div class="card">
+  <div class="brand">MOBILE STEALTH EXPERIENCE · PROTOTYPE 0.1</div>
+  <h1>SHADOW<br>PROTOCOL</h1>
+  <p>You are GHOST. Enter the Grand Hotel, locate the encrypted data drive, and leave quietly. This is an early playable prototype.</p>
+  <p class="small">Touch controls are designed for phones. On a computer, use WASD / arrow keys and drag to look.</p>
+  <button class="primary" id="begin">START MISSION</button>
+  <p class="small">Prototype visuals and placeholder geometry. No combat; focus on exploration and stealth.</p>
+ </div>
+</div>
+<script type="module" src="src/game.js"></script>
+</body>
+</html>
